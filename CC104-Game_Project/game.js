@@ -24,3 +24,21 @@ function shuffleDeck (array) {
     }
     return array;
 }
+
+function updateStats() {
+    attemptsDisplay.textContent = attempts;
+    matchesDisplay.textContent = '${matchedPairs} / ${totalPairs}';
+}
+
+function initGaame() {
+    firstCaard = null;
+    secondCard = null;
+    lockBoard = false;
+    attempts = 0;
+    matchedPairs = 0;
+
+    updateStats();
+    victoryMessage.classList.add("hidden");
+    gameBoard.innerHTML = "";
+
+    deck = shuffleDeck(
