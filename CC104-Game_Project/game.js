@@ -41,4 +41,81 @@ function initGaame() {
     victoryMessage.classList.add("hidden");
     gameBoard.innerHTML = "";
 
-    deck = shuffleDeck(
+    deck = shuffleDeck([...baseCards]);
+
+  for (let i = 0; i < deck.length; i++) {
+    const cardButton = document.createElement("button");
+    cardButton.type = "button";
+    cardButton.classList.add("card");
+    cardButton.textContent = deck[i];
+
+    const cardObj = {
+      index: i,
+      value: deck[i],
+      isMatched: false,
+      element: cardButton
+    };
+
+    cardButton.addEventListener("click", () => handleCardSelection(cardObj));
+    gameBoard.appendChild(cardButton);
+  }
+}
+
+function handleCardSelection(selectedCard) {
+  if (lockBoard) return;
+  if (selectedCard.isMatched) return;
+  if (selectedCard === firstCard) return;
+
+  selectedCard.element.classList.add("revealed");
+
+  if (!firstCard) {
+    firstCard = selectedCard;
+    return;
+  }
+
+  secondCard = selectedCard;
+  attempts++;
+  updateStats();
+  lockBoard = true;
+
+  checkForMatch();
+}
+
+function checkForMatch() {
+  const isMatch = firstCard.value === secondCard.value; //[cite: 1]
+
+  if (isMatch) {
+    firstCard.isMatched = true;
+    secondCard.isMatched = true;
+    firstCard.element.classList.add("matched");
+    secondCard.element.classList.add("matched");
+    matchedPairs++;
+    updateStats();
+
+    resetTurn();
+    checkVictory();
+  } else {
+    setTimeout(() => {
+      firstCard.element.classList.remove("revealed");
+      secondCard.element.classList.remove("revealed");
+      resetTurn();
+    }, 900);
+  }
+}
+
+function resetTurn() {
+  firstCard = null;
+  secondCard = null;
+  lockBoard = false;
+}
+
+function checkVictory() {
+  if (matchedPairs === totalPairs) {
+    victoryDetails.textContent = `You matched all ${totalPairs} pairs in ${attempts} attempts!`;
+    victoryMessage.classList.remove("hidden");
+  }
+}
+
+restartBtn.addEventListener("click", initGame);
+
+initGame();
