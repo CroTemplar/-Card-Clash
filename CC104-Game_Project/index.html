@@ -28,6 +28,24 @@
         <p>Flip two cards at a time. Remember what you see and match all six pairs!</p>
       </div>
 
+
+<div class="controls-bar">
+        <label class="difficulty-control" for="difficulty-select">
+          <span>Difficulty:</span>
+          <select id="difficulty-select" class="difficulty-select">
+            <option value="easy" selected>Easy (4 Pairs)</option>
+            <option value="medium">Medium (6 Pairs)</option>
+            <option value="expert">Expert (8 Pairs)</option>
+          </select>
+        </label>
+
+        <div class="hints-bar">
+          <button type="button" id="hint-peek-btn" class="hint-btn">👁️ Peek</button>
+          <button type="button" id="hint-pair-btn" class="hint-btn">✨ Show Pair</button>
+          <span class="hints-left">Hints: <strong id="hints-count">2</strong></span>
+        </div>
+      </div>
+
       <div class="stats" aria-label="Game statistics">
         <div class="stat-card">
           <span class="stat-icon attempts-icon" aria-hidden="true">↻</span>
@@ -37,7 +55,7 @@
         <div class="stat-card">
           <span class="stat-icon matches-icon" aria-hidden="true">✦</span>
           <span class="stat-label">MATCHES</span>
-          <strong id="matches-count" class="stat-value">0 / 6</strong>
+          <strong id="matches-count" class="stat-value">0 / 4</strong>
         </div>
       </div>
 
