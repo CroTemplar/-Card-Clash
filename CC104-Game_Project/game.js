@@ -27,11 +27,11 @@ function shuffleDeck (array) {
 
 function updateStats() {
     attemptsDisplay.textContent = attempts;
-    matchesDisplay.textContent = '${matchedPairs} / ${totalPairs}';
+    matchesDisplay.textContent = `${matchedPairs} / ${totalPairs}`;
 }
 
-function initGaame() {
-    firstCaard = null;
+function initGame() {
+    firstCard = null;
     secondCard = null;
     lockBoard = false;
     attempts = 0;
@@ -82,7 +82,7 @@ function handleCardSelection(selectedCard) {
 }
 
 function checkForMatch() {
-  const isMatch = firstCard.value === secondCard.value; //[cite: 1]
+  const isMatch = firstCard.value === secondCard.value;
 
   if (isMatch) {
     firstCard.isMatched = true;
